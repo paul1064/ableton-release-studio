@@ -1,0 +1,14 @@
+node_modules/
+*.local.json
+.*-session.local.json
+.soundcloud-auth*
+.env
+.env.*
+!.env.example
+release-packages/
+tmp/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db

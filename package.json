@@ -1,0 +1,49 @@
+{
+  "name": "ableton-release-studio",
+  "version": "1.0.0",
+  "description": "Ear-safe Ableton Live 12 co-producer, binary SMF0 MIDI verifier, parameterized Tekno arrangement & LUFS engine, 24-bit/192kHz psychoacoustic WAV synthesizer, and SoundCloud-to-Spotify/DistroKid release packager with MCP App UI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "paul1064 <paul1064@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paul1064/ableton-release-studio.git"
+  },
+  "homepage": "https://nobis23.gumroad.com",
+  "main": "./src/index.mjs",
+  "bin": {
+    "ableton-release-studio": "./src/cli.mjs",
+    "sc-album-gen": "./src/sc-cli.mjs",
+    "ableton-release-mcp": "./src/mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node ./src/cli.mjs --help",
+    "cli": "node ./src/cli.mjs",
+    "mcp": "node ./src/mcp-server.mjs",
+    "studio": "node ./src/sc-cli.mjs serve",
+    "demo": "node ./src/sc-cli.mjs demo",
+    "showcase:midi": "node ./examples/generate-showcase-midis.mjs",
+    "test": "node --test ./test/*.test.mjs"
+  },
+  "keywords": [
+    "ableton",
+    "ableton-live-12",
+    "mcp",
+    "mcp-apps",
+    "agent-skills",
+    "midi",
+    "acid-303",
+    "tekno",
+    "techno",
+    "lufs",
+    "binaural",
+    "wav-24bit",
+    "soundcloud",
+    "spotify",
+    "distrokid",
+    "release-kit"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
