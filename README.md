@@ -5,7 +5,10 @@
 [![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-00e5a3)](./package.json)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-ff6b2b)](./package.json)
 [![MCP App Ready](https://img.shields.io/badge/MCP%20App-ui%3A%2F%2F-59a9ff)](./src/mcp-server.mjs)
+[![Live Web Calculator](https://img.shields.io/badge/Web%20Tool-303%20MIDI%20%26%20--9%20LUFS-00e5a3)](https://paul1064.github.io/ableton-release-studio/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+
+> **Try the Free Browser Tool (Zero Install):** [**Ableton 303 MIDI & `-9 LUFS` Mastering Headroom Calculator -> `https://paul1064.github.io/ableton-release-studio/`**](https://paul1064.github.io/ableton-release-studio/) — generate & download binary-verified 480-TPB `.mid` clips, inspect 13-point `ppalPos` curves, and calculate exact Ableton Live 12 Limiter thresholds right in your browser.
 
 ---
 

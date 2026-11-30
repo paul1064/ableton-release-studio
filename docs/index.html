@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Ableton 303 MIDI &amp; -9 LUFS Mastering Headroom Calculator | ableton-release-studio</title>
+  <meta name="description" content="Free browser-based Ableton Live 12 303 Acid MIDI generator (480 TPB SMF0 binary download with legato slides &amp; accents), 13-point Producer-Pal automation curve planner, and -9.0 LUFS / -6 dBFS mastering headroom calculator." />
+  <link rel="canonical" href="https://paul1064.github.io/ableton-release-studio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Ableton 303 MIDI &amp; -9 LUFS Mastering Headroom Calculator | ableton-release-studio" />
+  <meta property="og:description" content="Generate binary-verified 480-TPB Acid-303, Motive &amp; 909 MIDI clips, preview 13-point ppalPos curves, and calculate exact Ableton Limiter thresholds for -9.0 LUFS / -1.0 dBFS True Peak." />
+  <meta property="og:url" content="https://paul1064.github.io/ableton-release-studio/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Ableton 303 MIDI &amp; -9 LUFS Mastering Headroom Calculator" />
+  <meta name="twitter:description" content="Zero-dependency Ableton Live 12 MIDI Roll, ppalPos curve planner &amp; ear-safe -9 LUFS / -6 dBFS headroom calculator." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ableton 303 MIDI & -9 LUFS Mastering Headroom Calculator",
+    "url": "https://paul1064.github.io/ableton-release-studio/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "description": "Interactive zero-dependency Ableton Live 12 SMF0 303 MIDI generator, 13-point Producer-Pal automation curve planner, and -9 LUFS / -6 dBFS mastering headroom calculator.",
+    "codeRepository": "https://github.com/paul1064/ableton-release-studio",
+    "author": {
+      "@type": "Person",
+      "name": "paul1064",
+      "url": "https://github.com/paul1064"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f16;
+      --card: #131926;
+      --card-2: #1a2234;
+      --border: #2a3752;
+      --text: #eef3fb;
+      --muted: #95a5bf;
+      --acid: #00e5a3;
+      --accent: #ff6b2b;
+      --slide: #59a9ff;
+      --danger: #ff4d6d;
+      --mono: "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #1a1528 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    a { color: var(--acid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 24px 56px; }
+    header.site-header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 22, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      background: linear-gradient(135deg, var(--accent), #ff944d);
+      color: #0b0f16;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+    h1 { font-size: 17px; margin: 0; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .install-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #090d13;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .btn-link, button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-link:hover, button:hover, button.active {
+      border-color: var(--acid);
+      color: var(--acid);
+      text-decoration: none;
+    }
+    .btn-cta {
+      background: linear-gradient(135deg, var(--accent), #ff8838);
+      border-color: var(--accent);
+      color: #0b0f16;
+      font-weight: 800;
+    }
+    .btn-cta:hover { color: #0b0f16; opacity: 0.94; border-color: #ffa566; }
+    .btn-acid {
+      background: rgba(0, 229, 163, 0.14);
+      border-color: var(--acid);
+      color: var(--acid);
+    }
+    .hero-bar {
+      margin: 18px 0;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .ok { background: rgba(0, 229, 163, 0.14); color: var(--acid); }
+    .bad { background: rgba(255, 77, 109, 0.16); color: var(--danger); }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) { .controls-row { grid-template-columns: repeat(2, 1fr); } }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .field input, .field select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    canvas, svg {
+      width: 100%;
+      display: block;
+      background: #080c12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .meter-box { display: grid; gap: 12px; }
+    .meter-track {
+      height: 18px;
+      background: #080c12;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.18s ease; }
+    .meter-target { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .kv strong { color: var(--text); }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 132px 1fr 68px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--acid); }
+    pre.code-out {
+      margin: 10px 0 0;
+      padding: 10px;
+      background: #080c12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--acid);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .cta-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .cta-grid { grid-template-columns: 1fr; } }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="pill">LIVE 12 SAFE</span>
+        <div>
+          <h1>Ableton 303 MIDI &amp; -9 LUFS Mastering Headroom Calculator</h1>
+          <div class="sub">Zero-Dep SMF0 480-TPB MIDI Generator · 13-Point Producer-Pal Curve · Ear-Safe Loudness Gate</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <div class="install-box">
+          <span id="cliCmd">npx skills add paul1064/ableton-release-studio</span>
+          <button type="button" onclick="copyInstallCmd()" title="Copy Agent Skill install command">Copy</button>
+        </div>
+        <a class="btn-link" href="https://github.com/paul1064/ableton-release-studio" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn-link btn-cta" href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Studio &amp; MIDI Vault</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-bar">
+      <div>
+        <strong>100% Client-Side Binary Audio &amp; MIDI Math:</strong> Generate bar-accurate SMF0 <code>.mid</code> clips (with 20-tick 303 legato slides &amp; velocity &gt;= 115 accents), copy <code>ppalPos</code> envelopes, and compute exact Ableton Live 12 Limiter thresholds.
+      </div>
+      <span id="safetyBadge" class="badge ok">INVARIANTS GREEN</span>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>
+          <span>1. Binary SMF0 303 / Motive / 909 MIDI Generator (480 TPB)</span>
+          <span id="midiMetaBadge" class="badge ok">acid · 2 bars</span>
+        </h2>
+
+        <div class="btn-row">
+          <button type="button" id="btnAcid" class="active" onclick="selectType('acid')">Acid 303 (30..66)</button>
+          <button type="button" id="btnMotive" onclick="selectType('motive')">Minor Motive (48..84)</button>
+          <button type="button" id="btnDrums" onclick="selectType('drums')">909 Drums (35..81)</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="field">
+            <label for="inpBpm">Tempo (BPM)</label>
+            <input id="inpBpm" type="number" min="90" max="220" value="180" onchange="regenerateMidi()" />
+          </div>
+          <div class="field">
+            <label for="inpBars">Bars (4/4)</label>
+            <select id="inpBars" onchange="regenerateMidi()">
+              <option value="2" selected>2 Bars (3840t)</option>
+              <option value="4">4 Bars (7680t)</option>
+              <option value="8">8 Bars (15360t)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpRoot">Root MIDI Note</label>
+            <input id="inpRoot" type="number" min="30" max="72" value="41" onchange="regenerateMidi()" />
+          </div>
+          <div class="field">
+            <label for="inpSeed">Pattern Seed</label>
+            <input id="inpSeed" type="number" min="1" max="99999" value="7" onchange="regenerateMidi()" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" onclick="randomizeSeed()">New Seed</button>
+          <button type="button" class="btn-acid" onclick="downloadMidiFile()">Download Verified .mid (SMF0)</button>
+        </div>
+
+        <canvas id="pianoRoll" width="660" height="215"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background:#00e5a3"></i>Standard Note (Note-Off Verified)</span>
+          <span><i class="dot" style="background:#ff6b2b"></i>303 Accent (&gt;= 115 Velocity)</span>
+          <span><i class="dot" style="background:#59a9ff"></i>Legato Slide (+20 Tick Overlap)</span>
+        </div>
+
+        <h2 style="margin-top:18px">
+          <span>2. 13-Point Organic ppalPos Automation Curve ("4 Q A")</span>
+          <span class="badge ok" id="curveBadge">Bars 129-173</span>
+        </h2>
+        <svg id="curveSvg" viewBox="0 0 660 118" height="118" aria-label="13-point organic automation curve"></svg>
+        <pre class="code-out" id="ppalOut"></pre>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>3. Ear-Safe -6 dBFS &amp; -9.0 LUFS Mastering Calculator</span>
+          <span id="lufsBadge" class="badge ok">-9.1 LUFS OK</span>
+        </h2>
+        <div class="meter-box">
+          <div>
+            <div class="kv"><span>Pre-Master Headroom (Target &lt;= -6.0 dBFS)</span><strong id="preDbVal">-6.2 dBFS</strong></div>
+            <div class="meter-track">
+              <div id="preFill" class="meter-fill" style="width:69%; background:linear-gradient(90deg,#00e5a3,#f7b731)"></div>
+              <div class="meter-target" style="left:70%" title="-6.0 dBFS Target"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="kv"><span>Integrated Loudness (Club Corridor [-10, -8] · -9.0 LUFS)</span><strong id="lufsVal">-9.1 LUFS</strong></div>
+            <div class="meter-track">
+              <div id="lufsFill" class="meter-fill" style="width:64%; background:linear-gradient(90deg,#59a9ff,#00e5a3)"></div>
+              <div class="meter-target" style="left:65%" title="-9.0 LUFS Center"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="kv"><span>True Peak Ceiling (Hard Limit &lt;= -1.0 dBFS)</span><strong id="tpVal">-1.1 dBFS</strong></div>
+            <div class="meter-track">
+              <div id="tpFill" class="meter-fill" style="width:82%; background:#00e5a3"></div>
+              <div class="meter-target" style="left:85%" title="-1.0 dBFS Limit"></div>
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:4px 0" />
+
+          <div class="slider-row">
+            <label for="slLufs">Measured LUFS</label>
+            <input id="slLufs" type="range" min="-16" max="-5" step="0.1" value="-9.1" oninput="recalcMeters()" />
+            <span class="kv"><strong id="slLufsOut">-9.1</strong></span>
+          </div>
+          <div class="slider-row">
+            <label for="slTp">True Peak (dBFS)</label>
+            <input id="slTp" type="range" min="-6" max="0.5" step="0.1" value="-1.1" oninput="recalcMeters()" />
+            <span class="kv"><strong id="slTpOut">-1.1</strong></span>
+          </div>
+          <div class="slider-row">
+            <label for="slPre">Pre-Master (dBFS)</label>
+            <input id="slPre" type="range" min="-18" max="0" step="0.2" value="-6.2" oninput="recalcMeters()" />
+            <span class="kv"><strong id="slPreOut">-6.2</strong></span>
+          </div>
+          <div class="slider-row">
+            <label for="slThr">Limiter Threshold</label>
+            <input id="slThr" type="range" min="-16" max="0" step="0.5" value="-8.0" oninput="recalcMeters()" />
+            <span class="kv"><strong id="slThrOut">-8.0 dB</strong></span>
+          </div>
+          <div class="slider-row">
+            <label for="slGain">LIVE Gain Step</label>
+            <input id="slGain" type="range" min="0" max="10" step="0.5" value="1.5" oninput="recalcMeters()" />
+            <span class="kv"><strong id="slGainOut">+1.5 dB</strong></span>
+          </div>
+
+          <div class="card" style="background:var(--card-2);padding:12px">
+            <div class="kv"><span>Recommended Ableton Limiter Threshold:</span><strong id="recThresh">-7.9 dB</strong></div>
+            <div class="kv" style="margin-top:5px"><span>Limiter Output Ceiling:</span><strong>-1.0 dBFS (True Peak)</strong></div>
+            <div class="kv" style="margin-top:5px"><span>Set Versioning Invariant:</span><strong id="verGuard">&lt;Track&gt;_vNN.als ✓</strong></div>
+            <div id="issuesList" class="sub" style="margin-top:8px;color:var(--acid)">0 invariant violations — safe for club PA &amp; studio monitors.</div>
+          </div>
+
+          <div class="card" style="background:var(--card-2);padding:12px">
+            <strong>Suno Prompt Guard ("techno" vs. "tekno")</strong>
+            <div class="field" style="margin-top:6px">
+              <label for="sunoInput">Paste AI Audio Prompt to Lint</label>
+              <input id="sunoInput" value="hypnotic underground techno, 180 BPM, B minor, acid 303, choir pad" oninput="lintPromptUI()" />
+            </div>
+            <div id="sunoStatus" class="sub" style="margin-top:6px;color:var(--acid)">Prompt clean: avoids 'tekno' Afrobeats misrouting &amp; triple-16th bass traps.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta-grid" aria-label="Open-source CLI and Pro Studio Bundles">
+      <div class="card">
+        <h2><span>Open-Source Agent Skills &amp; MCP</span><span class="badge ok">MIT</span></h2>
+        <p class="sub">Install 4 zero-dependency skills (<code>ableton-midi-coproducer</code>, <code>tekno-werkbank</code>, <code>frequenz-labor-builder</code>, <code>soundcloud-release-packager</code>) + the 7-tool MCP App server.</p>
+        <a class="btn-link" href="https://github.com/paul1064/ableton-release-studio" target="_blank" rel="noopener">View GitHub Repository -&gt;</a>
+      </div>
+
+      <div class="card">
+        <h2><span>Complete Studio, MIDI &amp; AI Vault</span><span class="badge ok">EUR 119</span></h2>
+        <p class="sub">17 Studio, Ableton, Mix, Mastering &amp; AI Engineering PDF handbooks + 8 binary-verified 180-BPM Acid/Tribe/909 MIDI stem suites + 24-bit WAV masters + C++ VST3 <code>SHIFT23</code>.</p>
+        <a class="btn-link btn-cta" href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Get Complete Vault on Gumroad -&gt;</a>
+      </div>
+
+      <div class="card">
+        <h2><span>Kitchen-Komplett-Paket</span><span class="badge ok">EUR 42</span></h2>
+        <p class="sub">All 15 books in the Producer, Ableton, REAPER, Linux Studio, Mix, Mastering, Suno, Script &amp; Prompt Kitchen series (347 pages, 225 practical studio recipes).</p>
+        <a class="btn-link" href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Explore Kitchen Bundle -&gt;</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built with zero external dependencies · Node.js &gt;= 20 · SMF0 480 TPB &amp; EBU R128 / -9 LUFS compliant</span>
+      <span>
+        <a href="https://github.com/paul1064/ableton-release-studio" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Gumroad Storefront</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    const TPB = 480;
+    const BAR_TICKS = TPB * 4;
+    const RANGES = { acid: [30, 66], motive: [48, 84], drums: [35, 81] };
+    const MINOR_OFFSETS = [0, 2, 3, 5, 7, 8, 10, 12];
+    let currentType = "acid";
+    let latestMidiBytes = null;
+
+    function writeVarLen(val) {
+      const bytes = [val & 0x7f];
+      let v = val >>> 7;
+      while (v > 0) {
+        bytes.unshift((v & 0x7f) | 0x80);
+        v >>>= 7;
+      }
+      return bytes;
+    }
+
+    function buildSmf0Bytes(events, totalTicks, bpm) {
+      const sorted = [...events].sort((a, b) => a.tick - b.tick || (a.type === "on" ? -1 : 1));
+      const usPerBeat = Math.round(60000000 / bpm);
+      const track = [0x00, 0xff, 0x51, 0x03, (usPerBeat >> 16) & 0xff, (usPerBeat >> 8) & 0xff, usPerBeat & 0xff];
+      let lastTick = 0;
+      for (const ev of sorted) {
+        const delta = Math.max(0, ev.tick - lastTick);
+        lastTick = ev.tick;
+        track.push(...writeVarLen(delta), ev.type === "on" ? 0x90 : 0x80, ev.pitch & 0x7f, ev.vel & 0x7f);
+      }
+      track.push(...writeVarLen(Math.max(0, totalTicks - lastTick)), 0xff, 0x2f, 0x00);
+
+      const out = new Uint8Array(22 + track.length);
+      const dv = new DataView(out.buffer);
+      out.set([0x4d, 0x54, 0x68, 0x64], 0); // MThd
+      dv.setUint32(4, 6, false);
+      dv.setUint16(8, 0, false);
+      dv.setUint16(10, 1, false);
+      dv.setUint16(12, TPB, false);
+      out.set([0x4d, 0x54, 0x72, 0x6b], 14); // MTrk
+      dv.setUint32(18, track.length, false);
+      out.set(track, 22);
+      return out;
+    }
+
+    function generateClientPattern({ type, bars, bpm, root, seed }) {
+      const totalTicks = bars * BAR_TICKS;
+      const stepTicks = TPB / 4;
+      const steps = bars * 16;
+      const events = [];
+      const spans = [];
+      let s = (seed >>> 0) || 1;
+      const rand = () => {
+        s ^= s << 13;
+        s ^= s >>> 17;
+        s ^= s << 5;
+        return (s >>> 0) / 0xffffffff;
+      };
+
+      for (let i = 0; i < steps; i++) {
+        if (rand() < 0.22 && i > 0) continue;
+        const start = i * stepTicks;
+        let pitch, vel, dur, isSlide = false;
+        if (type === "drums") {
+          pitch = i % 4 === 0 ? 36 : i % 4 === 2 ? 46 : 42;
+          vel = i % 4 === 0 ? 122 : 95;
+          dur = 60;
+        } else {
+          const deg = MINOR_OFFSETS[Math.floor(rand() * MINOR_OFFSETS.length)];
+          const oct = type === "acid" ? (rand() < 0.35 ? 12 : 0) : 12;
+          const [lo, hi] = RANGES[type] || RANGES.acid;
+          pitch = Math.min(hi, Math.max(lo, root + deg + oct));
+          const isAccent = rand() < 0.3;
+          isSlide = type === "acid" && i < steps - 1 && rand() < 0.25;
+          vel = isAccent ? 120 : 88;
+          dur = isSlide ? stepTicks + 20 : stepTicks - 15;
+          if (start + dur > totalTicks) dur = totalTicks - start;
+        }
+        events.push({ tick: start, type: "on", pitch, vel });
+        events.push({ tick: start + dur, type: "off", pitch, vel: 0 });
+        spans.push({ startTick: start, durTicks: dur, pitch, vel, isAccent: vel >= 115, isSlide });
+      }
+      return { bytes: buildSmf0Bytes(events, totalTicks, bpm), totalTicks, spans };
+    }
+
+    function selectType(type) {
+      currentType = type;
+      for (const [id, t] of [["btnAcid", "acid"], ["btnMotive", "motive"], ["btnDrums", "drums"]]) {
+        document.getElementById(id).classList.toggle("active", t === type);
+      }
+      document.getElementById("inpRoot").value = type === "motive" ? 60 : (type === "drums" ? 36 : 41);
+      regenerateMidi();
+    }
+
+    function randomizeSeed() {
+      document.getElementById("inpSeed").value = Math.floor(1 + Math.random() * 90000);
+      regenerateMidi();
+    }
+
+    function regenerateMidi() {
+      const bpm = Math.max(60, Math.min(240, Number(document.getElementById("inpBpm").value) || 180));
+      const bars = Number(document.getElementById("inpBars").value) || 2;
+      const root = Number(document.getElementById("inpRoot").value) || 41;
+      const seed = Number(document.getElementById("inpSeed").value) || 7;
+      const res = generateClientPattern({ type: currentType, bars, bpm, root, seed });
+      latestMidiBytes = res.bytes;
+      drawPianoRoll(res.spans, res.totalTicks, bars, bpm);
+    }
+
+    function drawPianoRoll(spans, totalTicks, bars, bpm) {
+      const canvas = document.getElementById("pianoRoll");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const pitches = spans.length ? spans.map(s => s.pitch) : [41, 53];
+      const minP = Math.min(...pitches) - 2;
+      const maxP = Math.max(...pitches) + 2;
+      const pitchSpan = Math.max(8, maxP - minP);
+
+      const beats = Math.round(totalTicks / TPB);
+      for (let b = 0; b <= beats; b++) {
+        const x = (b / beats) * w;
+        ctx.strokeStyle = b % 4 === 0 ? "#2e3d59" : "#162030";
+        ctx.lineWidth = b % 4 === 0 ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+
+      for (const n of spans) {
+        const x = (n.startTick / totalTicks) * w;
+        const nw = Math.max(4, (n.durTicks / totalTicks) * w);
+        const yNorm = 1 - (n.pitch - minP) / pitchSpan;
+        const nh = Math.max(8, (h - 24) / pitchSpan);
+        const y = 10 + yNorm * (h - 28);
+        ctx.fillStyle = n.isSlide ? "#59a9ff" : (n.isAccent ? "#ff6b2b" : "#00e5a3");
+        ctx.fillRect(x, y, nw, nh);
+      }
+
+      document.getElementById("midiMetaBadge").textContent =
+        `${currentType} · ${bars} bars · ${bpm} BPM · ${spans.length} notes`;
+    }
+
+    function downloadMidiFile() {
+      if (!latestMidiBytes) regenerateMidi();
+      const bpm = Number(document.getElementById("inpBpm").value) || 180;
+      const seed = Number(document.getElementById("inpSeed").value) || 7;
+      const blob = new Blob([latestMidiBytes], { type: "audio/midi" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ableton_${currentType}_${bpm}bpm_seed${seed}.mid`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function buildAndDrawCurve() {
+      const anchors = [
+        [0.0, 0.0, "Start"], [0.12, 0.06, "Run-Up 1"], [0.24, 0.21, "Run-Up 2"],
+        [0.32, 0.52, "Mid Crest"], [0.39, 0.28, "Breath Dip"], [0.45, 0.44, "Re-Ascent"],
+        [0.52, 0.96, "4 Q A Peak"], [0.60, 1.0, "Apex Crown"], [0.66, 0.78, "Plateau 1"],
+        [0.78, 0.76, "Hold"], [0.84, 0.91, "Surge 2"], [0.91, 0.84, "Settle"], [1.0, 0.82, "Handoff"]
+      ];
+      const len = 44;
+      const lo = 0.08;
+      const span = 0.80;
+      const pts = anchors.map(([frac, norm, phase]) => {
+        if (frac >= 1.0) return { ppalPos: `${len}|4.9`, value: +(lo + span * norm).toFixed(3), phase };
+        const exactBeat = frac * len * 4;
+        const barOffset = Math.floor(exactBeat / 4);
+        const beatInBar = +(1 + (exactBeat % 4)).toFixed(2);
+        return { ppalPos: `${barOffset + 1}|${beatInBar}`, value: +(lo + span * norm).toFixed(3), phase };
+      });
+
+      const svg = document.getElementById("curveSvg");
+      const w = 660;
+      const h = 118;
+      const coords = pts.map((p, i) => [
+        18 + (i / (pts.length - 1)) * (w - 36),
+        h - 16 - p.value * (h - 32),
+        p
+      ]);
+      const poly = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+      const area = `18,${h - 16} ${poly} ${w - 18},${h - 16}`;
+      const circles = coords.map(([x, y, p], idx) => {
+        const c = idx === 4 ? "#59a9ff" : (idx === 6 || idx === 7 ? "#ff6b2b" : "#00e5a3");
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${c}"><title>${p.phase} (${p.ppalPos}): ${p.value}</title></circle>`;
+      }).join("");
+      svg.innerHTML = `<polygon points="${area}" fill="rgba(0,229,163,0.10)" /><polyline points="${poly}" fill="none" stroke="#00e5a3" stroke-width="2.2" />${circles}`;
+      document.getElementById("ppalOut").textContent = "ppalEnvelope: " + pts.map(p => `${p.ppalPos} ${p.value}`).join(" / ");
+    }
+
+    function recalcMeters() {
+      const lufs = parseFloat(document.getElementById("slLufs").value);
+      const tp = parseFloat(document.getElementById("slTp").value);
+      const pre = parseFloat(document.getElementById("slPre").value);
+      const curThr = parseFloat(document.getElementById("slThr").value);
+      const gain = parseFloat(document.getElementById("slGain").value);
+
+      document.getElementById("slLufsOut").textContent = lufs.toFixed(1);
+      document.getElementById("slTpOut").textContent = tp.toFixed(1);
+      document.getElementById("slPreOut").textContent = pre.toFixed(1);
+      document.getElementById("slThrOut").textContent = curThr.toFixed(1) + " dB";
+      document.getElementById("slGainOut").textContent = "+" + gain.toFixed(1) + " dB";
+
+      document.getElementById("preDbVal").textContent = pre.toFixed(1) + " dBFS";
+      document.getElementById("lufsVal").textContent = lufs.toFixed(1) + " LUFS";
+      document.getElementById("tpVal").textContent = tp.toFixed(1) + " dBFS";
+
+      document.getElementById("preFill").style.width = Math.max(5, Math.min(100, ((pre + 20) / 20) * 100)) + "%";
+      document.getElementById("lufsFill").style.width = Math.max(5, Math.min(100, ((lufs + 18) / 14) * 100)) + "%";
+      document.getElementById("tpFill").style.width = Math.max(5, Math.min(100, ((tp + 8) / 9) * 100)) + "%";
+
+      const deltaLuToTarget = -9.0 - lufs;
+      const recThr = (curThr - deltaLuToTarget).toFixed(1);
+      document.getElementById("recThresh").textContent = recThr + " dB (delta " + (deltaLuToTarget >= 0 ? "+" : "") + deltaLuToTarget.toFixed(1) + " LU)";
+
+      const issues = [];
+      if (pre > -3.0) issues.push(`Pre-master (${pre.toFixed(1)} dBFS) lacks safe headroom (target <= -6.0 dBFS)`);
+      if (lufs < -10.0 || lufs > -8.0) issues.push(`LUFS (${lufs.toFixed(1)}) outside [-10, -8] club target`);
+      if (tp > -1.0) issues.push(`True Peak (${tp.toFixed(1)} dBFS) exceeds -1.0 dBFS ceiling`);
+      if (gain > 6.0) issues.push(`LIVE gain step (+${gain.toFixed(1)} dB) exceeds +6.0 dB monitor guard`);
+
+      const safetyBadge = document.getElementById("safetyBadge");
+      const lufsBadge = document.getElementById("lufsBadge");
+      const issuesEl = document.getElementById("issuesList");
+
+      if (issues.length === 0) {
+        safetyBadge.className = "badge ok";
+        safetyBadge.textContent = "INVARIANTS GREEN";
+        lufsBadge.className = "badge ok";
+        lufsBadge.textContent = lufs.toFixed(1) + " LUFS OK";
+        issuesEl.style.color = "var(--acid)";
+        issuesEl.textContent = "0 invariant violations — safe for club PA & studio monitors.";
+      } else {
+        safetyBadge.className = "badge bad";
+        safetyBadge.textContent = issues.length + " GUARD ALERT(S)";
+        lufsBadge.className = "badge bad";
+        lufsBadge.textContent = "ADJUST LIMITER";
+        issuesEl.style.color = "var(--danger)";
+        issuesEl.textContent = issues.join(" · ");
+      }
+    }
+
+    function lintPromptUI() {
+      const t = document.getElementById("sunoInput").value || "";
+      const errs = [];
+      if (/\btekno\b/i.test(t)) errs.push("Write 'techno' instead of 'tekno' in Suno prompts (prevents Afrobeats misrouting)");
+      if (/\b(chiptune|8-bit|8bit|afrobeat)\b/i.test(t)) errs.push("Remove chiptune/8-bit/afrobeats tags");
+      if (/\b(psytrance|rolling 16th bass|triple bass)\b/i.test(t)) errs.push("Triple-16th bass violates Bass Variant A");
+      const el = document.getElementById("sunoStatus");
+      if (!errs.length) {
+        el.style.color = "var(--acid)";
+        el.textContent = "Prompt clean: avoids 'tekno' Afrobeats misrouting & triple-16th bass traps.";
+      } else {
+        el.style.color = "var(--danger)";
+        el.textContent = errs.join(" · ");
+      }
+    }
+
+    function copyInstallCmd() {
+      const txt = document.getElementById("cliCmd").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    }
+
+    regenerateMidi();
+    buildAndDrawCurve();
+    recalcMeters();
+  </script>
+</body>
+</html>

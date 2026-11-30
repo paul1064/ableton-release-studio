@@ -292,4 +292,23 @@ describe("5. MCP Server, MCP App HTML Resource & Unified CLI --help", () => {
     const scHelp = execFileSync(process.execPath, [path.join(REPO_ROOT, "src", "sc-cli.mjs"), "--help"], { encoding: "utf8" });
     assert.ok(scHelp.includes("sc-album-gen"));
   });
+
+  it("ships complete GitHub Pages SEO interactive calculator in docs/", () => {
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, "docs", ".nojekyll")));
+    const robots = fs.readFileSync(path.join(REPO_ROOT, "docs", "robots.txt"), "utf8");
+    assert.ok(robots.includes("https://paul1064.github.io/ableton-release-studio/sitemap.xml"));
+    const sitemap = fs.readFileSync(path.join(REPO_ROOT, "docs", "sitemap.xml"), "utf8");
+    assert.ok(sitemap.includes("<loc>https://paul1064.github.io/ableton-release-studio/</loc>"));
+
+    const page = fs.readFileSync(path.join(REPO_ROOT, "docs", "index.html"), "utf8");
+    assert.ok(page.includes("<title>Free Ableton 303 MIDI &amp; -9 LUFS Mastering Headroom Calculator | ableton-release-studio</title>"));
+    assert.ok(page.includes('rel="canonical" href="https://paul1064.github.io/ableton-release-studio/"'));
+    assert.ok(page.includes('"@type": "WebApplication"'));
+    assert.ok(page.includes("https://github.com/paul1064/ableton-release-studio"));
+    assert.ok(page.includes("npx skills add paul1064/ableton-release-studio"));
+    assert.ok(page.includes("https://nobis23.gumroad.com"));
+
+    const readme = fs.readFileSync(path.join(REPO_ROOT, "README.md"), "utf8");
+    assert.ok(readme.includes("https://paul1064.github.io/ableton-release-studio/"));
+  });
 });
