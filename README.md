@@ -100,6 +100,8 @@ Add `ableton-release-studio` to your MCP client configuration (`claude_desktop_c
 
 Want the complete production library, full-length studio handbooks, mastered 24-bit audio beds, and custom C++ DSP plugins built on top of this engine?
 
+- **[NOBIS23 Werkstatt (Plugins, 15 Kitchen-Bücher & Streaming) -> `https://nobis23-werkstatt.netlify.app/`](https://nobis23-werkstatt.netlify.app/)** ([`#plugins`](https://nobis23-werkstatt.netlify.app/#plugins) · [`#buecher`](https://nobis23-werkstatt.netlify.app/#buecher) · [`#streaming`](https://nobis23-werkstatt.netlify.app/#streaming))
+- **[THE WONDER ENGINE (Live Web App & Android APK) -> `https://wonder-engine.paul-live.workers.dev/`](https://wonder-engine.paul-live.workers.dev/)**
 - **[NOBIS23 Storefront on Gumroad -> `https://nobis23.gumroad.com`](https://nobis23.gumroad.com)**
   - **Complete Studio, MIDI & AI Vault (€119):** 17 in-depth Studio, Ableton, Mixing, Mastering & AI Engineering PDF handbooks + 8 binary-verified 180-BPM Acid/Tribe/909 MIDI stem suites + 24-bit lossless WAV masters + `SHIFT23` / `SHIFT23 FX` C++ VST3 DSP tools.
   - **Kitchen-Komplett-Paket (€42):** Complete 15-book *Producer, Ableton, REAPER, Linux Studio, Mix, Mastering, Suno, Script & Prompt Kitchen* series (347 pages, 225 step-by-step production recipes).
