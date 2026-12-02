@@ -1,6 +1,6 @@
 ---
 name: tekno-werkbank
-description: Parameterized Hybrid & Acid Tekno arrangement, automation, and mastering blueprint for Ableton Live 12 and Producer Pal (ppalPos): 3+1 Yuga section rule, <=5 simultaneous active tracks with breathing handoffs, Bass Variant A (80 Hz sidechain HPF), 13-point organic EQ Eight/Pigments automation curves, Suno techno-vs-tekno prompt guard, and -9.0 LUFS / -1.0 dBFS True Peak limiter math.
+description: "Parameterized Hybrid & Acid Tekno arrangement, automation, and mastering blueprint for Ableton Live 12 and Producer Pal (ppalPos): 3+1 Yuga section rule, <=5 simultaneous active tracks with breathing handoffs, Bass Variant A (80 Hz sidechain HPF), 13-point organic EQ Eight/Pigments automation curves, Suno techno-vs-tekno prompt guard, and -9.0 LUFS / -1.0 dBFS True Peak limiter math."
 argument-hint: "<plan|curve|check-prompt|check-lufs> [--artist <name>] [--brand <label>] [--preset <json>]"
 ---
 
