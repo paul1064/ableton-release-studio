@@ -1,3 +1,5 @@
+<p align="center"><img src="./assets/hero.jpg" alt="ableton-release-studio Hero" width="100%" /></p>
+
 # Ableton Release Studio (`ableton-release-studio`)
 
 **Zero-dependency Ableton Live 12 Co-Producer, Binary SMF0 MIDI Verifier, Parameterized Tekno & `-9 LUFS` Blueprint Engine, 24-Bit/192 kHz Psychoacoustic WAV Synthesizer, and SoundCloud-to-Spotify/DistroKid Release Packager — with an Interactive MCP App UI.**
